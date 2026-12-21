@@ -1,0 +1,21 @@
+{
+  "name": "automate-website",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/shared",
+    "frontend"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.12"
+  },
+  "scripts": {
+    "build": "npm run build -w @devos/shared && npm run build -w @devos/frontend",
+    "typecheck": "npm run build -w @devos/shared && npm run typecheck --workspaces --if-present",
+    "test": "npm run build -w @devos/shared && vitest run",
+    "dev": "npm run build -w @devos/shared && npm run dev -w @devos/frontend"
+  }
+}
